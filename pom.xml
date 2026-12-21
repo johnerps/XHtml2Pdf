@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>nl.pantheon</groupId>
+    <artifactId>XHtml2Pdf</artifactId>
+    <version>1.0.0</version>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>8</maven.compiler.release>
+        <exec.mainClass>nl.pantheon.docgen.XHtml2Pdf</exec.mainClass>
+        <openhtmltopdf.version>1.0.10</openhtmltopdf.version>
+        <pdfbox.version>2.0.37</pdfbox.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.openhtmltopdf</groupId>
+            <artifactId>openhtmltopdf-core</artifactId>
+            <version>${openhtmltopdf.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/openhtmltopdf-core-${openhtmltopdf.version}.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.openhtmltopdf</groupId>
+            <artifactId>openhtmltopdf-pdfbox</artifactId>
+            <version>${openhtmltopdf.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/openhtmltopdf-pdfbox-${openhtmltopdf.version}.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/pdfbox-${pdfbox.version}.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>fontbox</artifactId>
+            <version>${pdfbox.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/fontbox-${pdfbox.version}.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>xmpbox</artifactId>
+            <version>${pdfbox.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/xmpbox-${pdfbox.version}.jar</systemPath>
+        </dependency>
+        <dependency>
+          <groupId>de.rototor.pdfbox</groupId>
+          <artifactId>graphics2d</artifactId>
+          <scope>system</scope>
+          <systemPath>${project.basedir}/libs/graphics2d-0.47.jar</systemPath>
+          <version>0.47</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/commons-logging-1.2.jar</systemPath>
+            <version>1.2</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <!--
+              Builds target/XHtml2Pdf-1.0.0-jar-with-dependencies.jar: project classes plus
+              every jar in libs/ unpacked into one executable jar.
+              (Shade/Assembly ignore system-scoped dependencies, hence Ant.)
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>fat-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <jar destfile="${project.build.directory}/${project.artifactId}-${project.version}-jar-with-dependencies.jar"
+                                     duplicate="preserve">
+                                    <fileset dir="${project.build.outputDirectory}"/>
+                                    <zipgroupfileset dir="${project.basedir}/libs" includes="*.jar"/>
+                                    <manifest>
+                                        <attribute name="Main-Class" value="${exec.mainClass}"/>
+                                    </manifest>
+                                </jar>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
