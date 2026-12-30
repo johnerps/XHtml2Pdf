@@ -85,6 +85,11 @@ public class XHtml2Pdf {
     }
 
 
+    public static void HtmlConvert(final char[] pdfPath, final char[] basePath) {
+        htmlConvert(new String(pdfPath), new String(basePath));
+    }
+
+
     public static void SetLogOnlyWarnings() {
         XRLog.listRegisteredLoggers().forEach(name -> XRLog.setLevel(name, java.util.logging.Level.WARNING));
     }
@@ -100,7 +105,7 @@ public class XHtml2Pdf {
         try (OutputStream os = new FileOutputStream(pdfPath)) {
             PdfRendererBuilder builder = new PdfRendererBuilder();
             builder.useFastMode();
-            builder.withHtmlContent(html, basePath == null ? null : new File(basePath).toURI().toString());
+            builder.withHtmlContent(html, basePath == null || basePath.length() == 0 ? null : new File(basePath).toURI().toString());
             builder.toStream(os);
             builder.run();
         } catch (IOException e) {
