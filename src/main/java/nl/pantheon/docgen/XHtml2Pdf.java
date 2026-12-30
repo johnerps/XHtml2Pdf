@@ -65,8 +65,18 @@ public class XHtml2Pdf {
     }
 
 
+    public static void HtmlInit(final StringBuilder initialHtml) {
+        Html = new StringBuilder(initialHtml.toString());
+    }
+
+
     public static void HtmlAppend(final String html) {
         Html.append(html);
+    }
+
+
+    public static void HtmlAppend(final StringBuilder html) {
+        Html.append(html.toString());
     }
 
 
